@@ -2,6 +2,7 @@
   "name": "retoucher",
   "version": "1.0.0",
   "description": "Retoque de imagem e vídeo fiel ao original, com página de antes e depois.",
+  "license": "MIT",
   "author": { "name": "ThunderBR2" },
   "repository": "https://github.com/ThunderBR2/Retoucher"
 }

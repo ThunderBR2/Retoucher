@@ -85,3 +85,7 @@ Os testes criam as próprias imagens e vídeos e não gastam créditos.
 - O vídeo precisa ser SDR (Rec.709) e ter um plano contínuo por vez.
 - Borrão de movimento forte e formas que se deformam não têm correção confiável.
 - Um vídeo 4K de 8 segundos leva cerca de meia hora em um computador comum.
+
+## Licença
+
+[MIT](LICENSE): qualquer pessoa pode usar, adaptar e distribuir, mantendo o aviso de autoria.
