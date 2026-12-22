@@ -13,7 +13,7 @@ A cada retoque você recebe:
 | | Imagem | Vídeo |
 |---|---|---|
 | Método | Divide em partes, refaz cada detalhe isolado e encaixa de volta só os pixels que mudaram | Corrige quadro a quadro com a textura, a cor e o som da gravação |
-| Usa IA geradora | Sim, para refazer os recortes | Não |
+| Usa IA geradora | Sim. **Exige um CLI ou MCP com o Seedream 5.5** | Não |
 | Gasta créditos | Sim, da ferramenta que você conectar | Não |
 | Proteção | Áreas marcadas, como o rosto, ficam idênticas | Cada ajuste fica limitado a uma área, a uma cor e a um trecho |
 
@@ -36,7 +36,15 @@ Baixe este repositório, rode `python ferramentas/empacotar.py` e envie o arquiv
 python skills/retoque-fiel-ao-original/scripts/verificar.py
 ```
 
-Para retocar imagens, conecte também um editor de imagem por IA. O Dreamina já tem um script pronto; outros funcionam com os mesmos recortes e prompts.
+### Requisito para imagens: Seedream 5.5
+
+Para retocar **imagens**, o Claude precisa ter conectado algum **CLI ou MCP que ofereça o modelo Seedream 5.5**. Sem isso, a skill avisa e não faz o retoque.
+
+- Exemplos: Dreamina (CLI, com script pronto nesta skill) e Higgsfield (MCP). Nenhum dos dois é obrigatório.
+- Qualquer outro CLI ou MCP com o Seedream 5.5 e imagem de entrada serve, com os mesmos recortes e prompts.
+- A geração consome créditos da conta que você conectar.
+
+Para retocar **vídeos**, nada disso é necessário.
 
 ## Usar
 
@@ -63,7 +71,7 @@ skills/retoque-fiel-ao-original/
 │   ├── imagem.py                compara, recorta, escolhe e monta
 │   ├── video.py                 analisa, testa, aplica e confere
 │   ├── pagina.py                monta a página
-│   ├── dreamina.py              gera recortes no Dreamina (opcional)
+│   ├── dreamina.py              gera recortes para quem usa o Dreamina (opcional)
 │   └── base.py                  funções comuns
 └── assets/                      modelos da página, dos planos e do relatório
 ferramentas/empacotar.py         gera o arquivo .skill

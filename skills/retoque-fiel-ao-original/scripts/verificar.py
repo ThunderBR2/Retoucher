@@ -33,10 +33,10 @@ def main():
             itens.append((f"ffmpeg com {nome}", nome in tem, "use uma versao completa (full) do ffmpeg"))
     for nome, ok, ajuda in itens:
         print(f"{'ok   ' if ok else 'FALTA'} {nome}" + ("" if ok else f" -> {ajuda}"))
-    dreamina = bool(shutil.which("dreamina-canvas"))
-    print(
-        f"{'ok   ' if dreamina else 'opcional'} Dreamina" + ("" if dreamina else " -> so para gerar recortes por ele")
-    )
+    if shutil.which("dreamina-canvas"):
+        print("ok    Dreamina (CLI)")
+    print("ATENCAO para imagem: e preciso um CLI ou MCP conectado com o modelo Seedream 5.5 (Dreamina ou outro).")
+    print("        Este script nao enxerga MCPs: confira a lista de modelos da ferramenta. Video nao precisa.")
     if not all(ok for _, ok, _ in itens):
         sys.exit(1)
 

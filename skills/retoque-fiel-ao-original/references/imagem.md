@@ -1,5 +1,7 @@
 # Retoque de imagem por partes
 
+> **Requisito:** um CLI ou MCP conectado com o modelo **Seedream 5.5**. Sem ele, os recortes não podem ser refeitos. Confira antes de começar, como explica o [SKILL.md](../SKILL.md).
+
 Os comandos usam `S` como a pasta `scripts` desta skill. Rode-os de qualquer lugar; os caminhos dentro do plano são relativos ao próprio plano.
 
 ## 1. Analisar
@@ -70,13 +72,17 @@ Do not import the background or lighting of @Image 2. Photoreal, no text, no wat
 - Diga o que não trazer da referência: fundo de estúdio, marcas no chão, objetos de cor trocada.
 - Cada imagem deve ter um papel claro. Uma imagem enviada só como exemplo não entra no prompt.
 
-**Com o Dreamina** (programa `dreamina-canvas` já conectado):
+Gere sempre com o **Seedream 5.5**.
+
+**Se a ferramenta for o Dreamina** (programa `dreamina-canvas` já conectado):
 
 ```
 python S/dreamina.py plano.json --parte mesa --projeto ID_DO_PROJETO --teto 300
 ```
 
-`--teto` é o máximo de créditos por parte; `--so-orcar` mostra o custo sem gerar (o item fica criado no projeto do Dreamina, sem resultado). **Com outra ferramenta**, envie o recorte de entrada como imagem 1 e o de referência como imagem 2, com o mesmo texto, e salve as opções na pasta de recortes.
+`--teto` é o máximo de créditos por parte; `--so-orcar` mostra o custo sem gerar (o item fica criado no projeto do Dreamina, sem resultado).
+
+**Se for outro CLI ou MCP com o Seedream 5.5**, escolha esse modelo e envie o recorte de entrada como imagem 1 e o de referência como imagem 2, com o mesmo texto, e salve as opções na pasta de recortes.
 
 ## 4. Escolher
 

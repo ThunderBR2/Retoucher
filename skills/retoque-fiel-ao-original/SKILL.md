@@ -36,7 +36,15 @@ Sem referência dá para corrigir defeitos visíveis, mas não dá para prometer
 python S/verificar.py
 ```
 
-O script diz o que falta e como instalar. Para refazer partes da imagem é preciso também um editor de imagem por IA que aceite imagem de entrada e, de preferência, uma referência (Dreamina, Higgsfield ou outro conectado). O retoque de vídeo não usa IA geradora nem créditos.
+O script diz o que falta e como instalar.
+
+**Requisito para imagem: Seedream 5.5.** O retoque de imagem só funciona com um CLI ou MCP conectado que ofereça o modelo **Seedream 5.5** com imagem de entrada. Dreamina (CLI) e Higgsfield (MCP) são exemplos, não exigências: vale qualquer CLI ou MCP que tenha o modelo. Antes de analisar ou planejar:
+
+1. Procure o Seedream 5.5 nas ferramentas conectadas: consulte a lista de modelos de cada CLI ou MCP de imagem. Não suponha que ele existe.
+2. Se encontrar, use essa ferramenta e diga à pessoa qual é.
+3. Se não encontrar, pare e avise: "Para retocar imagens, preciso de um CLI ou MCP com o modelo Seedream 5.5 conectado. Conecte um e me chame de novo." Não troque por outro modelo sem a pessoa pedir.
+
+O retoque de vídeo não precisa disso: não usa IA geradora nem créditos.
 
 **Crie a pasta da rodada:**
 

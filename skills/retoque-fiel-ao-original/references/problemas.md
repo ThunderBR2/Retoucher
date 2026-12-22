@@ -36,4 +36,5 @@ Se após três tentativas o modelo não acertar um detalhe, pare e registre como
 | Espaço insuficiente | Aponte `temporario` no plano para outro disco |
 | Computador lento ou sem memória | Rode com menos `--processos` |
 | O processo parou no meio | Rode o mesmo comando: ele continua de onde parou |
+| Nenhuma ferramenta conectada tem o Seedream 5.5 | O retoque de imagem não pode seguir. Peça à pessoa para conectar um CLI ou MCP com esse modelo |
 | O gerador recusa o arquivo de entrada | Converta para PNG, ou para H.264 de 8 bits no caso de vídeo |

@@ -51,7 +51,7 @@ def main():
         sys.exit(f"Parte {a.parte} nao existe no plano")
     if not shutil.which("dreamina-canvas"):
         sys.exit(
-            "O programa dreamina-canvas nao esta instalado. Use outro editor de imagem (veja references/imagem.md)"
+            "O programa dreamina-canvas nao esta instalado. Use outro CLI ou MCP com o Seedream 5.5 (veja references/imagem.md)"
         )
     pasta = caminho(a.plano, p.get("recortes", "assets/recortes"))
     base = os.path.join(pasta, f"{a.parte}_{a.versao}")
