@@ -1,0 +1,12 @@
+{
+  "name": "retoucher",
+  "description": "Skill de retoque fiel ao original para imagens e vídeos.",
+  "owner": { "name": "ThunderBR2" },
+  "plugins": [
+    {
+      "name": "retoucher",
+      "source": "./",
+      "description": "Retoque de imagem e vídeo fiel ao original, com página de antes e depois."
+    }
+  ]
+}

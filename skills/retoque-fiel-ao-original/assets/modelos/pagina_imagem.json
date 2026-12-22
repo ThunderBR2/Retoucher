@@ -1,0 +1,11 @@
+{
+  "tipo": "imagem",
+  "antes": "{{ENTRADA}}",
+  "depois": "{{SAIDA}}",
+  "pasta": "antes_e_depois",
+  "titulo": "Antes e depois de {{NOME}}",
+  "subtitulo": "Arraste a divisória para comparar.",
+  "texto_geral": "Todos os ajustes juntos.",
+  "ajustes": [],
+  "continua_igual": []
+}

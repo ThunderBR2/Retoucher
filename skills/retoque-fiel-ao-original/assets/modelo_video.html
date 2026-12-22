@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[[TITULO]]</title>
+<meta name="claude:search" content="[[BUSCA]]">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15191a);--ink:light-dark(#1b2526,#f1f3f2);--soft:light-dark(#556163,#b3bdbd);--line:light-dark(#d9dede,#384142);--sun:light-dark(#f7c53c,#e5b02c);--on:#1b2526;--clay:light-dark(#a33d20,#f08a68)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--sun);color:var(--on);padding:26px 0 150px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;max-width:62ch}
+#palco{margin-top:-124px}
+.v{position:relative;aspect-ratio:[[W]]/[[H]];overflow:hidden;background:#222;--p:50%;user-select:none;-webkit-user-select:none}
+.v canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.v video{position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none}
+.v i{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px #0004;pointer-events:none}
+.v i::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%231b2526' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 15l-7 7 7 7M27 15l7 7-7 7'/%3E%3C/svg%3E");box-shadow:0 1px 6px #0006}
+.v input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.v:focus-within{outline:3px solid var(--clay);outline-offset:3px}
+.v.wait::before{content:"Carregando o vídeo";position:absolute;inset:0;display:grid;place-items:center;color:#fff}
+.v b{position:absolute;bottom:12px;background:#1b2526d9;color:#fff;font-size:14px;font-weight:600;padding:3px 11px;border-radius:20px;pointer-events:none}
+.v b.a{left:12px}.v b.z{right:12px}
+button{font:600 16px/1.2 Figtree,"Segoe UI",sans-serif;color:inherit}
+#linha{display:block;width:100%;height:44px;margin:4px 0 0;accent-color:var(--clay);cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;padding:2px 0 4px}
+.bar>div{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar span{color:var(--soft);font-size:15px}
+.bt{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--bg);border-radius:24px;cursor:pointer}
+.bt:hover{border-color:var(--ink)}:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.bt[aria-pressed=true],.bt[aria-current=true]{background:var(--sun);color:var(--on);border-color:var(--sun)}
+#play{min-width:104px}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px 3px 14px}.scroll button{flex:none}
+#tx{min-height:4.6em;margin:6px 0 0;max-width:68ch}#tx strong{display:block;font-size:22px;font-weight:800;line-height:1.25}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:800;margin:44px 0 6px}
+.sub{margin:0 0 22px;color:var(--soft);max-width:68ch}
+#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:34px 24px}
+article{display:flex;flex-direction:column}
+h3{font-size:20px;font-weight:800;line-height:1.2;margin:14px 0 4px}
+article p{margin:0 0 12px;color:var(--soft)}article .bt{align-self:flex-start;margin-top:auto}
+#resto{padding:0 0 0 20px;margin:0;max-width:68ch}#resto li{margin:6px 0}
+@media(max-width:600px){header{padding-bottom:110px}#palco{margin-top:-88px}}
+.bar>[hidden]{display:none}main{padding-bottom:64px}
+[[RETRATO]]
+</style></head><body>
+<header><div class="in"><h1>[[TITULO]]</h1><p>[[SUBTITULO]]</p></div></header>
+<main class="in">
+<section id="palco" aria-label="Comparação grande">
+<div class="v" id="g"></div>
+<input type="range" id="linha" min="0" max="1000" value="0" aria-label="Posição no vídeo">
+<div class="bar">
+<div><button class="bt" id="play">Pausar</button><button class="bt" id="qa" aria-label="Quadro anterior">− 1 quadro</button><button class="bt" id="qp" aria-label="Próximo quadro">+ 1 quadro</button></div>
+<div role="group" aria-label="O que mostrar"><button class="bt" id="b0">Antes</button><button class="bt" id="b1">Meio a meio</button><button class="bt" id="b2">Depois</button></div>
+<div role="group" aria-label="Velocidade"><span>Velocidade</span><button class="bt vel" data-r="1">1×</button><button class="bt vel" data-r="0.5">½×</button><button class="bt vel" data-r="0.25">¼×</button></div>
+<div role="group" aria-label="Som" [[SOM]]><span>Som</span><button class="bt som" data-s="">Mudo</button><button class="bt som" data-s="antes">Antes</button><button class="bt som" data-s="depois">Depois</button></div>
+</div>
+<div class="scroll" id="chips" role="group" aria-label="Escolher ajuste"></div>
+<p id="tx" aria-live="polite"></p>
+</section>
+<h2>Cada ajuste de perto</h2>
+<p class="sub">Recortes ampliados do vídeo que acompanham o objeto. O mesmo quadro aparece dos dois lados.</p>
+<div id="lista"></div>
+[[RESTO]]
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+// f: arquivo com o antes em cima e o depois embaixo, n: nome, t: texto
+const T=[[DADOS]];
+// baixa o arquivo inteiro para a barra e o quadro a quadro funcionarem em qualquer servidor; aberto direto do disco, usa o arquivo
+const pego={},arq=f=>pego[f]??=location.protocol==="file:"?Promise.resolve(f):fetch(f).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(()=>f);
+const make=(v,o)=>{
+v.innerHTML=`<canvas></canvas><video muted loop playsinline preload="metadata"></video><i></i><b class="a">Antes</b><b class="z">Depois</b><input type="range" min="0" max="100" step="0.1" value="50">`;
+const c=v.querySelector("canvas"),x=c.getContext("2d"),m=v.querySelector("video"),r=v.querySelector("input"),[a,z]=v.querySelectorAll("b");let p=50;m.muted=true;
+v.m=m;
+v.draw=()=>{const w=m.videoWidth,h=m.videoHeight/2;if(!w||m.readyState<2)return;if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+const k=Math.round(w*p/100);if(k>0)x.drawImage(m,0,0,k,h,0,0,k,h);if(k<w)x.drawImage(m,k,h,w-k,h,k,0,w-k,h);v.tick&&v.tick()};
+v.set=n=>{p=+n;r.value=n;v.style.setProperty("--p",n+"%");a.style.opacity=n<14?0:1;z.style.opacity=n>86?0:1;r.setAttribute("aria-valuetext",Math.round(n)+"% antes");v.draw();v.on&&v.on(p)};
+v.load=o=>{r.setAttribute("aria-label","Divisória entre antes e depois: "+o.n);v.f=o.f;v.classList.add("wait");arq(o.f+".mp4").then(u=>{if(v.f===o.f)m.src=u})};
+m.addEventListener("loadeddata",()=>{v.classList.remove("wait");if(m.paused)m.currentTime=.02}); // parado, busca um quadro para poder desenhar
+r.addEventListener("input",()=>v.set(r.value));
+r.addEventListener("keydown",e=>{const k={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5}[e.key];if(k){e.preventDefault();v.set(Math.min(100,Math.max(0,p+k)))}});
+["loadeddata","seeked","pause"].forEach(e=>m.addEventListener(e,v.draw));
+let on=false;const loop=()=>{if(m.paused){on=false;return}v.draw();requestAnimationFrame(loop)};
+m.addEventListener("playing",()=>{if(!on){on=true;loop()}});
+v.play=()=>m.play().catch(()=>{});
+v.load(o)};
+
+const g=$("g"),snd={antes:new Audio(),depois:new Audio()};let som="",cur=0,vel=1,quer=!calm;
+if([[TEMSOM]])for(const k in snd)arq("som_"+k+".mp3").then(u=>snd[k].src=u);
+make(g,T[0]);
+const audio=()=>{for(const k in snd){const s=snd[k],ok=k===som&&cur===0&&vel===1&&!g.m.paused;if(!ok){s.pause();continue}
+if(Math.abs(s.currentTime-g.m.currentTime)>.12)s.currentTime=g.m.currentTime;if(s.paused&&g.m.currentTime<(s.duration||9)-.1)s.play().catch(()=>{})}};
+const estado=()=>{$("play").textContent=g.m.paused?"Tocar":"Pausar";document.querySelectorAll(".vel").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.r===vel));document.querySelectorAll(".som").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===som));audio()};
+g.tick=()=>{if(document.activeElement!==$("linha")||!g.m.paused)$("linha").value=g.m.currentTime/(g.m.duration||1)*1000};
+["play","pause","seeked","timeupdate"].forEach(e=>g.m.addEventListener(e,estado));
+g.m.addEventListener("loadedmetadata",()=>{g.m.playbackRate=vel;if(quer)g.play()});
+$("play").onclick=()=>{quer=g.m.paused;quer?g.play():g.m.pause()};
+const passo=d=>{quer=false;g.m.pause();g.m.currentTime=Math.min((g.m.duration||1)-.02,Math.max(0,(Math.floor(g.m.currentTime*[[FPS]]+.01)+d+.5)/[[FPS]]))};
+$("qa").onclick=()=>passo(-1);$("qp").onclick=()=>passo(1);
+$("linha").addEventListener("input",e=>{g.m.currentTime=e.target.value/1000*(g.m.duration||0)});
+document.querySelectorAll(".vel").forEach(b=>b.onclick=()=>{vel=+b.dataset.r;g.m.playbackRate=vel;estado()});
+document.querySelectorAll(".som").forEach(b=>b.onclick=()=>{som=b.dataset.s;if(som){vel=1;g.m.playbackRate=1;if(cur)go(0);quer=true;g.play()}estado()});
+const modes=[["b0",100],["b1",50],["b2",0]];
+g.on=n=>modes.forEach(([i,x])=>$(i).setAttribute("aria-pressed",Math.abs(n-x)<.5));
+modes.forEach(([i,x])=>$(i).onclick=()=>g.set(x));g.set(50);
+$("chips").innerHTML=T.map(d=>`<button class="bt">${d.n}</button>`).join("");
+const chips=[...$("chips").children];
+const go=i=>{const troca=i!==cur;cur=i;if(troca)g.load(T[i]);chips.forEach((c,k)=>c.setAttribute("aria-current",k===i));
+const c=chips[i],s=$("chips");s.scrollLeft=c.offsetLeft-s.offsetLeft-(s.clientWidth-c.offsetWidth)/2;$("tx").innerHTML=`<strong>${T[i].n}</strong>${T[i].t}`;estado()};
+chips.forEach((c,i)=>c.onclick=()=>go(i));go(0);
+$("lista").innerHTML=T.slice(1).map(d=>`<article><div class="v"></div><h3>${d.n}</h3><p>${d.t}</p><button class="bt">Ver grande</button></article>`).join("");
+const olho=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.ver=e.isIntersecting&&!calm;v.ver?v.play():v.m.pause()}),{threshold:.25});
+[...$("lista").children].forEach((a,i)=>{const v=a.firstChild;make(v,T[i+1]);v.set(50);v.m.addEventListener("loadeddata",()=>v.ver&&v.play());olho.observe(v);a.querySelector(".bt").onclick=()=>{go(i+1);quer=true;g.play();$("palco").scrollIntoView({block:"start"})}});
+}
+</script></body></html>

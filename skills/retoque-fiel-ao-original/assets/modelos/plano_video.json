@@ -1,0 +1,9 @@
+{
+  "video": "{{ENTRADA}}",
+  "gravacao": "{{REFERENCIA}}",
+  "gravacao_inicio": 0,
+  "saida": "{{SAIDA}}",
+  "som": "original",
+  "temporario": "_quadros",
+  "ajustes": []
+}

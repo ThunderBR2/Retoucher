@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[[TITULO]]</title>
+<meta name="claude:search" content="[[BUSCA]]">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15191a);--ink:light-dark(#1b2526,#f1f3f2);--soft:light-dark(#556163,#b3bdbd);--line:light-dark(#d9dede,#384142);--sun:light-dark(#f7c53c,#e5b02c);--on:#1b2526;--clay:light-dark(#a33d20,#f08a68)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:linear-gradient(var(--sun) 0 0);color:var(--on);padding:26px 0 150px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;max-width:62ch}
+#palco{margin-top:-124px}
+.v{position:relative;aspect-ratio:[[W]]/[[H]];overflow:hidden;background:#222;--p:50%;user-select:none;-webkit-user-select:none}
+.v .c{position:absolute;inset:0;overflow:hidden}
+.v .d{clip-path:inset(0 0 0 var(--p))}
+.v img{position:absolute;max-width:none;display:block;pointer-events:none}
+#g img{transition:left .6s ease,top .6s ease,width .6s ease}
+.v i{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px #0004;pointer-events:none}
+.v i::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%231b2526' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 15l-7 7 7 7M27 15l7 7-7 7'/%3E%3C/svg%3E");box-shadow:0 1px 6px #0006}
+.v input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.v:focus-within{outline:3px solid var(--clay);outline-offset:3px}
+.v b{position:absolute;bottom:12px;background:#1b2526d9;color:#fff;font-size:14px;font-weight:600;padding:3px 11px;border-radius:20px;pointer-events:none;transition:opacity .15s}
+.v b.a{left:12px}.v b.z{right:12px}
+.pin{position:absolute;width:32px;height:32px;margin:-16px;border-radius:50%;border:2px solid #fff;background:var(--clay);background:#a33d20;padding:0;cursor:pointer;color:#fff;font:600 14px/1 Figtree,sans-serif;box-shadow:0 1px 5px #0007}
+.pin:hover,.pin:focus-visible{background:#1b2526}
+.pin::before{content:"";position:absolute;inset:-7px}
+#g.zoom .pin,#g.off .pin{display:none}
+button{font:600 16px/1.2 Figtree,"Segoe UI",sans-serif;color:inherit}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:14px 0 4px}
+.bar>div{display:flex;gap:8px;flex-wrap:wrap}
+.bt{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--bg);border-radius:24px;cursor:pointer}
+.bt:hover{border-color:var(--ink)}:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.bt[aria-pressed=true],.bt[aria-current=true]{background:var(--sun);color:var(--on);border-color:var(--sun)}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px 3px 14px}.scroll button{flex:none}
+#tx{min-height:4.6em;margin:6px 0 0;max-width:68ch}#tx strong{display:block;font-size:22px;font-weight:800;line-height:1.25}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:800;margin:44px 0 6px}
+.sub{margin:0 0 22px;color:var(--soft)}
+#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:34px 24px;}
+article{display:flex;flex-direction:column}
+h3{font-size:20px;font-weight:800;line-height:1.2;margin:14px 0 4px}
+article p{margin:0 0 12px;color:var(--soft)}article .bt{align-self:flex-start;margin-top:auto}
+@media(max-width:600px){header{padding-bottom:110px}#palco{margin-top:-88px}.pin{width:24px;height:24px;margin:-12px;font-size:13px;border-width:1.5px}.pin::before{inset:-4px}}
+@media(prefers-reduced-motion:reduce){#g img{transition:none}}
+main{padding-bottom:64px}
+#resto{padding:0 0 0 20px;margin:0;max-width:68ch}#resto li{margin:6px 0}
+[[RETRATO]]
+</style></head><body>
+<header><div class="in"><h1>[[TITULO]]</h1><p>[[SUBTITULO]]</p></div></header>
+<main class="in">
+<section id="palco" aria-label="Comparação geral">
+<div class="v" id="g"></div>
+<div class="bar"><div role="group" aria-label="O que mostrar"><button class="bt" id="b0">Antes</button><button class="bt" id="b1">Meio a meio</button><button class="bt" id="b2">Depois</button></div>
+<div><button class="bt" id="pins" aria-pressed="true">Números</button><button class="bt" id="ant">Anterior</button><button class="bt" id="pro">Próximo</button></div></div>
+<div class="scroll" id="chips" role="group" aria-label="Escolher detalhe"></div>
+<p id="tx" aria-live="polite"></p>
+</section>
+<h2>Cada ajuste de perto</h2>
+<p class="sub">Todos os recortes saem da mesma imagem, na mesma posição antes e depois.</p>
+<div id="lista"></div>
+[[RESTO]]
+</main>
+<script>
+{
+const W=[[W]],H=[[H]],$=i=>document.getElementById(i);
+// n: nome, t: texto, b: recorte [x, y, largura] em pixels, na proporcao da imagem, p: ponto do numero
+const D=[[DADOS]];
+const all={n:"Imagem inteira",t:[[GERAL]],b:[0,0,W]};
+const T=[all,...D];
+const place=(v,[x,y,w])=>v.querySelectorAll("img").forEach(m=>{const h=w*H/W;m.style.width=W/w*100+"%";m.style.left=-x/w*100+"%";m.style.top=-y/h*100+"%"});
+const make=(v,o)=>{v.innerHTML=`<div class="c"><img src="antes.jpg" alt=""></div><div class="c d"><img src="depois.jpg" alt=""></div><i></i><b class="a">Antes</b><b class="z">Depois</b><input type="range" min="0" max="100" step="0.1" value="50" aria-label="Divisória entre antes e depois: ${o.n}">`;
+place(v,o.b);const r=v.querySelector("input"),[a,z]=v.querySelectorAll("b");
+v.set=n=>{r.value=n;v.style.setProperty("--p",n+"%");a.style.opacity=n<14?0:1;z.style.opacity=n>86?0:1;r.setAttribute("aria-valuetext",Math.round(n)+"% antes");v.on&&v.on(+n)};
+r.addEventListener("input",()=>v.set(r.value));
+r.addEventListener("keydown",e=>{const k={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5}[e.key];if(k){e.preventDefault();v.set(Math.min(100,Math.max(0,+r.value+k)))}})};
+const g=$("g");make(g,all);
+const modes=[["b0",100],["b1",50],["b2",0]];
+g.on=n=>modes.forEach(([i,x])=>$(i).setAttribute("aria-pressed",Math.abs(n-x)<.5));
+modes.forEach(([i,x])=>$(i).onclick=()=>g.set(x));g.set(50);
+D.forEach((d,i)=>{const p=document.createElement("button");p.className="pin";p.textContent=i+1;p.setAttribute("aria-label","Aproximar: "+d.n);p.style.left=d.p[0]/W*100+"%";p.style.top=d.p[1]/H*100+"%";p.onclick=()=>go(i+1);g.append(p)});
+$("chips").innerHTML=T.map((d,i)=>`<button class="bt">${i?i+". ":""}${d.n}</button>`).join("");
+const chips=[...$("chips").children];let cur=0;
+const go=i=>{cur=(i+T.length)%T.length;const d=T[cur];place(g,d.b);g.classList.toggle("zoom",cur>0);g.querySelector("input").setAttribute("aria-label","Divisória entre antes e depois: "+d.n);
+chips.forEach((c,k)=>c.setAttribute("aria-current",k===cur));const c=chips[cur],s=$("chips");s.scrollLeft=c.offsetLeft-s.offsetLeft-(s.clientWidth-c.offsetWidth)/2;
+$("tx").innerHTML=`<strong>${d.n}</strong>${d.t}`};
+chips.forEach((c,i)=>c.onclick=()=>go(i));$("ant").onclick=()=>go(cur-1);$("pro").onclick=()=>go(cur+1);
+$("pins").onclick=e=>{const o=g.classList.toggle("off");e.currentTarget.setAttribute("aria-pressed",!o)};
+go(0);
+$("lista").innerHTML=D.map((d,i)=>`<article><div class="v"></div><h3>${i+1}. ${d.n}</h3><p>${d.t}</p><button class="bt">Ver grande</button></article>`).join("");
+[...$("lista").children].forEach((a,i)=>{const v=a.firstChild;make(v,D[i]);v.set(50);a.querySelector(".bt").onclick=()=>{go(i+1);$("palco").scrollIntoView({block:"start"})}});
+}
+</script></body></html>
