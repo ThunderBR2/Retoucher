@@ -46,6 +46,8 @@ O script diz o que falta e como instalar.
 
 O retoque de vídeo não precisa disso: não usa IA geradora nem créditos.
 
+**Recomendado: MCP do DaVinci Resolve.** Procure-o entre as ferramentas conectadas. Se estiver lá, leia [references/davinci.md](references/davinci.md) e use-o por conta própria nos ajustes em que ele for melhor que os scripts, como máscara que acompanha o objeto, cor por área, estabilização, borrão de movimento e limpeza de voz. Se não estiver, siga só com os scripts e, se algum defeito ficar pendente por isso, diga no resumo que o DaVinci ajudaria.
+
 **Crie a pasta da rodada:**
 
 ```
@@ -72,6 +74,7 @@ Uma nova rodada ganha outra pasta. Nunca grave por cima dos arquivos da pessoa. 
 | Imagem ou frame | [references/imagem.md](references/imagem.md) |
 | Vídeo | [references/video.md](references/video.md) |
 | Página de antes e depois (os dois casos) | [references/pagina.md](references/pagina.md) |
+| O MCP do DaVinci Resolve está conectado | [references/davinci.md](references/davinci.md) |
 | Algo saiu errado, ou um script parou | [references/problemas.md](references/problemas.md) |
 
 Leia o guia do caso antes de escrever o plano: ele traz o formato do JSON, os comandos e os erros que já aconteceram.
@@ -80,7 +83,7 @@ Leia o guia do caso antes de escrever o plano: ele traz o formato do JSON, os co
 
 1. **Analisar.** Coloque retocado e original lado a lado, por região e ampliado. Liste cada diferença com lugar, gravidade e correção. No vídeo, anote também os quadros.
 2. **Separar defeito de escolha.** O que é diferente de propósito (cenário novo, cor pedida pela pessoa) não é defeito. O que também existe no original não é defeito, mesmo que pareça estranho. Confira na referência antes de "corrigir".
-3. **Planejar.** Escreva o plano em JSON: uma entrada por parte ou ajuste. Marque como protegido o que não pode mudar, começando pelos rostos.
+3. **Planejar.** Escolha a ferramenta de cada ajuste: scripts, ou DaVinci se estiver conectado. Escreva o plano em JSON: uma entrada por parte ou ajuste feito nos scripts. Marque como protegido o que não pode mudar, começando pelos rostos.
 4. **Testar pequeno.** Uma parte da imagem, ou três quadros do vídeo, antes do lote todo.
 5. **Aplicar tudo** e montar em resolução cheia.
 6. **Conferir**, corrigir e repetir só o que falhou.

@@ -46,6 +46,14 @@ Para retocar **imagens**, o Claude precisa ter conectado algum **CLI ou MCP que 
 
 Para retocar **vídeos**, nada disso é necessário.
 
+### Recomendado: DaVinci Resolve
+
+Conecte também o **MCP do DaVinci Resolve**. Ele não é obrigatório, mas melhora o resultado, principalmente em vídeo.
+
+Quando o Claude identifica o DaVinci, ele mesmo decide em quais ajustes vale usá-lo: máscaras que acompanham o objeto, cor por área, estabilização, borrão de movimento e limpeza de voz. O trabalho é feito em um projeto novo, sem mexer nos seus. Sem o DaVinci, a skill usa só os próprios scripts.
+
+Alguns recursos dependem da versão e da edição do DaVinci (gratuita ou Studio).
+
 ## Usar
 
 Envie o arquivo e a referência e peça com suas palavras:
@@ -63,6 +71,7 @@ skills/retoque-fiel-ao-original/
 ├── references/
 │   ├── imagem.md                guia do retoque por partes
 │   ├── video.md                 guia do retoque quadro a quadro
+│   ├── davinci.md               quando e como usar o DaVinci Resolve
 │   ├── pagina.md                guia da página de antes e depois
 │   └── problemas.md             avisos, sintomas e soluções
 ├── scripts/
@@ -91,7 +100,7 @@ Os testes criam as próprias imagens e vídeos e não gastam créditos.
 - Sem uma referência, a skill corrige defeitos visíveis, mas não garante fidelidade.
 - Rostos de pessoas reais não são refeitos com IA.
 - O vídeo precisa ser SDR (Rec.709) e ter um plano contínuo por vez.
-- Borrão de movimento forte e formas que se deformam não têm correção confiável.
+- Borrão de movimento forte e formas que se deformam não têm correção confiável pelos scripts; o DaVinci pode ajudar em alguns casos.
 - Um vídeo 4K de 8 segundos leva cerca de meia hora em um computador comum.
 
 ## Licença

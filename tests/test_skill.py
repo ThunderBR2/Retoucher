@@ -37,6 +37,15 @@ def textura(h, w, semente=0):
     return np.clip((a - 127) * 4 + 127, 30, 225)
 
 
+def le_quadros(p, w=160, h=120):
+    b = sp.run(
+        ["ffmpeg", "-v", "error", "-i", str(p), "-vf", f"scale={w}:{h},format=gray", "-f", "rawvideo", "-"],
+        capture_output=True,
+        check=True,
+    ).stdout
+    return np.frombuffer(b, np.uint8).reshape(-1, h, w).astype(np.float32)
+
+
 def escreve(p, dados):
     Path(p).write_text(json.dumps(dados, ensure_ascii=False), encoding="utf8")
 
@@ -188,6 +197,12 @@ class Video(Base):
         script("video", "testar", p, "--quadros", "0,11")
         script("video", "rodar", p, "--processos", "2")
         saida = script("video", "conferir", p)
+        self.assertNotIn("congelado", saida)
+        # cada quadro do resultado corresponde ao mesmo quadro da entrada, na ordem
+        ve, vf = le_quadros(self.d / "v.mp4"), le_quadros(self.d / "f.mp4")
+        self.assertEqual(len(ve), len(vf))
+        for i, q in enumerate(vf):
+            self.assertEqual(int(np.abs(ve - q).mean((1, 2)).argmin()), i)
         self.assertIn("igual ao original", saida)
         self.assertNotIn("fora de sincronia", saida)
         a, f = ler(str(self.d / "v.mp4")), ler(str(self.d / "f.mp4"))

@@ -37,4 +37,5 @@ Se após três tentativas o modelo não acertar um detalhe, pare e registre como
 | Computador lento ou sem memória | Rode com menos `--processos` |
 | O processo parou no meio | Rode o mesmo comando: ele continua de onde parou |
 | Nenhuma ferramenta conectada tem o Seedream 5.5 | O retoque de imagem não pode seguir. Peça à pessoa para conectar um CLI ou MCP com esse modelo |
+| O DaVinci travou, não responde ou ficou sem memória | Não repita o mesmo efeito mais de uma vez. Siga com os scripts e registre a pendência, como explica [davinci.md](davinci.md) |
 | O gerador recusa o arquivo de entrada | Converta para PNG, ou para H.264 de 8 bits no caso de vídeo |

@@ -4,6 +4,8 @@ O vídeo é corrigido com pixels dele mesmo e da gravação original. Nada é ge
 
 Os comandos usam `S` como a pasta `scripts` desta skill.
 
+> **Com o MCP do DaVinci Resolve conectado**, decida em cada ajuste se ele resolve melhor que os scripts. Veja [davinci.md](davinci.md).
+
 ## 1. Preparar
 
 - Vídeo em SDR (Rec.709), um plano contínuo. Se houver cortes, separe por plano e faça um plano JSON para cada.
@@ -73,7 +75,7 @@ Antes à esquerda, depois à direita. Teste início, meio e fim de cada ajuste, 
 
 Se algo ficar estranho, veja [problemas.md](problemas.md#vídeo).
 
-Borrão de movimento forte e formas que se deformam não têm correção confiável por este método. Diga isso em vez de forçar.
+Borrão de movimento forte e formas que se deformam não têm correção confiável por este método. Se o DaVinci estiver conectado, teste nele em poucos quadros. Se não resolver, diga isso em vez de forçar.
 
 ## 5. Aplicar em todos os quadros
 

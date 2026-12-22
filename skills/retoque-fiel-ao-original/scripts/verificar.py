@@ -37,6 +37,7 @@ def main():
         print("ok    Dreamina (CLI)")
     print("ATENCAO para imagem: e preciso um CLI ou MCP conectado com o modelo Seedream 5.5 (Dreamina ou outro).")
     print("        Este script nao enxerga MCPs: confira a lista de modelos da ferramenta. Video nao precisa.")
+    print("Recomendado: MCP do DaVinci Resolve conectado, para mascaras, cor, estabilizacao e som.")
     if not all(ok for _, ok, _ in itens):
         sys.exit(1)
 

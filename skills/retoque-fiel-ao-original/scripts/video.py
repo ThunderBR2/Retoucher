@@ -369,28 +369,31 @@ def montar(s):
     som = s.p.get("som", "original")
     fonte = s.r if som == "gravacao" else s.v if som == "original" else s.C(som)
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-r", str(s.fps), "-i", lst]
-    vf = f"setpts=N/({s.fps})/TB,format={pix},setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv"
+    # sem filter_complex nem setpts=N: em algumas versoes do ffmpeg isso congela o video no primeiro quadro
+    vf = f"format={pix},setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv"
     if dados_som(fonte):
         ini = s.ini if som == "gravacao" else 0
         cmd += [
             "-i",
             fonte,
-            "-filter_complex",
-            f"[0:v]{vf}[v];[1:a:0]atrim={ini}:{ini + dur},asetpts=N/SR/TB,aresample=48000,apad=whole_dur={dur}[a]",
             "-map",
-            "[v]",
+            "0:v:0",
             "-map",
-            "[a]",
+            "1:a:0",
+            "-af",
+            f"atrim={ini}:{ini + dur},asetpts=N/SR/TB,aresample=48000,apad=whole_dur={dur}",
             "-c:a",
             "aac",
             "-b:a",
             "320k",
         ]
-    else:
-        cmd += ["-vf", vf]
     roda(
         cmd
         + [
+            "-vf",
+            vf,
+            "-frames:v",
+            str(s.n),
             "-r",
             str(s.fps),
             "-c:v",
@@ -529,6 +532,9 @@ def conferir(s):
         f"Tremulacao entre quadros: antes {J[0].mean():.3f}, depois {J[1].mean():.3f}. Pior quadro: {pior} ({r.max():.2f}x)"
         + ("  ATENCAO: olhe esse trecho" if r.max() > 1.25 or r.mean() > 1.05 else "")
     )
+    if J[0].mean() > 0.05 and J[1].mean() < J[0].mean() * 0.3:
+        print("ATENCAO: o resultado parece congelado, com quadros repetidos. Nao entregue: rode de novo")
+        ok = False
     print(f"Volume: antes {volume(s.v)} LUFS, depois {volume(s.saida)} LUFS")
     if s.p.get("som") == "gravacao" and dados_som(s.saida):
         som = lambda f, i: np.frombuffer(
